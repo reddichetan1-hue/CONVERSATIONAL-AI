@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow AI - Next-Gen AI Assistant</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Ambient Glowing Aura Background Elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <div class="app-container">
+    
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      
+      <!-- Far-Left Navigation Rail -->
+      <div class="nav-rail">
+        <div class="rail-top">
+          <div class="rail-icon active" title="Flow AI Chat" data-tooltip="Chats">
+            <i class="fa-solid fa-message"></i>
+          </div>
+          <div class="rail-icon" title="Explore Models" data-tooltip="Explore">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <div class="rail-icon" title="Favorites" data-tooltip="Saved">
+            <i class="fa-solid fa-bookmark"></i>
+          </div>
+        </div>
+        <div class="rail-bottom">
+          <div class="rail-icon" title="Help & Support" id="rail-help" data-tooltip="Help">
+            <i class="fa-regular fa-circle-question"></i>
+          </div>
+          <div class="rail-icon" title="Settings" id="rail-settings" data-tooltip="Settings">
+            <i class="fa-solid fa-gear"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Sidebar Panel Content -->
+      <div class="sidebar-content">
+        
+        <!-- Header & Logo -->
+        <div class="sidebar-header">
+          <div class="logo-group">
+            <div class="logo-icon">
+              <i class="fa-solid fa-brain-circuit"></i>
+            </div>
+            <div class="logo-text">
+              <span class="brand-name">Flow AI</span>
+              <span class="brand-badge">PRO v2.5</span>
+            </div>
+          </div>
+          <button class="mobile-close-btn" id="mobile-close-btn" title="Close Sidebar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- New Chat Button -->
+        <button class="new-chat-btn" id="new-chat-btn">
+          <i class="fa-solid fa-plus"></i>
+          <span>New Chat</span>
+        </button>
+
+        <!-- Past History Navigation -->
+        <div class="history-section">
+          <div class="history-header">
+            <span>PAST HISTORY</span>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+
+          <div class="history-scroll-container">
+            <!-- Group: Today -->
+            <div class="history-group">
+              <div class="group-title">Today</div>
+              <div class="history-item active" data-id="chat-1">
+                <i class="fa-regular fa-message item-icon"></i>
+                <span class="item-title">Flow AI - Market Trends Q3</span>
+                <div class="item-actions">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+              </div>
+              <div class="history-item" data-id="chat-2">
+                <i class="fa-regular fa-message item-icon"></i>
+                <span class="item-title">Email Campaign Ideas</span>
+                <div class="item-actions">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group: Yesterday -->
+            <div class="history-group">
+              <div class="group-title">Yesterday</div>
+              <div class="history-item" data-id="chat-3">
+                <i class="fa-regular fa-message item-icon"></i>
+                <span class="item-title">Python Script Debug</span>
+                <div class="item-actions">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+              </div>
+              <div class="history-item" data-id="chat-4">
+                <i class="fa-regular fa-message item-icon"></i>
+                <span class="item-title">Email 1 Summary</span>
+                <div class="item-actions">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group: Previous 7 Days -->
+            <div class="history-group">
+              <div class="group-title">Previous 7 Days</div>
+              <div class="history-item" data-id="chat-5">
+                <i class="fa-regular fa-message item-icon"></i>
+                <span class="item-title">Research Summary</span>
+                <div class="item-actions">
+                  <i class="fa-solid fa-ellipsis-vertical"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="avatar online">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="User Profile">
+            </div>
+            <div class="user-info">
+              <span class="user-name">Alex Rivera</span>
+              <span class="user-plan"><i class="fa-solid fa-bolt glow-bolt"></i> Premium Pro</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="main-chat">
+      
+      <!-- Top Header Navigation -->
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="menu-toggle-btn" id="menu-toggle-btn" title="Open Sidebar">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          <div class="model-selector">
+            <div class="model-badge">
+              <i class="fa-solid fa-sparkles"></i>
+              <span id="current-model-name">Flow Gemini 1.5 Pro</span>
+              <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Live API Status Indicator -->
+          <div class="api-status-badge" id="api-status-badge" title="Flask Backend Status">
+            <span class="status-dot"></span>
+            <span class="status-text" id="status-text">Simulated AI</span>
+          </div>
+
+          <!-- Theme Toggle Button -->
+          <button class="icon-btn theme-toggle" id="theme-toggle" title="Toggle Light/Dark Theme">
+            <i class="fa-solid fa-moon moon-icon"></i>
+            <i class="fa-solid fa-sun sun-icon"></i>
+          </button>
+
+          <!-- Notifications Button -->
+          <button class="icon-btn notification-btn" id="notification-btn" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+
+          <!-- User Profile Avatar -->
+          <div class="header-avatar" title="Account Profile">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="User Avatar">
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Body / Scrollable Area -->
+      <div class="chat-body" id="chat-body">
+        
+        <!-- Welcome Screen (Shown when chat is empty) -->
+        <div class="welcome-section" id="welcome-section">
+          <div class="welcome-hero">
+            <div class="ai-avatar-large">
+              <div class="glow-ring"></div>
+              <i class="fa-solid fa-brain-circuit"></i>
+            </div>
+            <h1 class="welcome-title">How can I help you today?</h1>
+            <p class="welcome-subtitle">I can assist with writing, analysis, code execution, and creative idea generation.</p>
+          </div>
+
+          <!-- Suggestion Cards Grid -->
+          <div class="suggestions-grid">
+            
+            <div class="suggestion-card" data-prompt="Generate 5 innovative application ideas for my project today">
+              <div class="card-icon gradient-yellow">
+                <i class="fa-regular fa-lightbulb"></i>
+              </div>
+              <div class="card-content">
+                <h3>Generate ideas</h3>
+                <p>Brainstorm startup concepts and application ideas</p>
+              </div>
+              <div class="card-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+
+            <div class="suggestion-card" data-prompt="Write a compelling email campaign for a new AI product launch">
+              <div class="card-icon gradient-pink">
+                <i class="fa-solid fa-pen-nib"></i>
+              </div>
+              <div class="card-content">
+                <h3>Write something</h3>
+                <p>Craft emails, blog posts, stories, or technical docs</p>
+              </div>
+              <div class="card-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+
+            <div class="suggestion-card" data-prompt="Analyze Q3 market trends and summarize the top growth drivers">
+              <div class="card-icon gradient-blue">
+                <i class="fa-solid fa-chart-column"></i>
+              </div>
+              <div class="card-content">
+                <h3>Analyze data</h3>
+                <p>Extract metrics, spot patterns, and summarize datasets</p>
+              </div>
+              <div class="card-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+
+            <div class="suggestion-card" data-prompt="Explain the key principles of quantum computing in simple terms">
+              <div class="card-icon gradient-green">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div class="card-content">
+                <h3>Learn something new</h3>
+                <p>Explore complex concepts explained simply with analogies</p>
+              </div>
+              <div class="card-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Dynamic Chat Messages Stream -->
+        <div class="messages-container" id="messages-container">
+          <!-- Messages dynamically appended here via script.js -->
+        </div>
+
+        <!-- Typing Indicator (Hidden by default) -->
+        <div class="typing-indicator-container hidden" id="typing-indicator">
+          <div class="ai-msg-avatar">
+            <i class="fa-solid fa-brain-circuit"></i>
+          </div>
+          <div class="typing-bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Message Input Bar Section -->
+      <div class="chat-input-wrapper">
+        <div class="input-glass-container">
+          <textarea 
+            id="chat-input" 
+            placeholder="Message Flow AI..." 
+            rows="1"
+            autocomplete="off"></textarea>
+
+          <div class="input-actions">
+            <button class="action-icon-btn" id="attach-btn" title="Attach File">
+              <i class="fa-solid fa-paperclip"></i>
+            </button>
+            
+            <button class="action-icon-btn" id="mic-btn" title="Voice Search">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+
+            <button class="send-btn disabled" id="send-btn" title="Send Message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="input-footer-note">
+          Flow AI can make mistakes. Verify important information. Connected with Flask & Gemini AI backend.
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
